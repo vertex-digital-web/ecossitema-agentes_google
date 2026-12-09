@@ -1,6 +1,13 @@
 # PROJECT_STATE — LS Tecnologia (Página LS Vendas)
 
 ## 📌 Onde parámos
+- **Padronização da Trava de Suspensão de Clientes via Cloudflare KV (`CLIENTES_STATUS`) [ADR-004 | OS-004 | PROMPT-004] (`[skill:senior-critical-advisor]` + `[skill:project-memory-manager]`)**:
+  - Diretriz Estratégica: Centralizar o controle de ativação e suspensão imediata de sites de clientes mensalistas sem necessidade de redeploy ou commits no GitHub, utilizando Cloudflare Pages Functions + Cloudflare Workers KV.
+  - **Entregas Arquiteturais Realizadas**:
+    1. *Middleware Universal no Molde (`Modelo_pasta-vertex`)*: Criado `functions/_middleware.js` (commit `46587aa`) retornando tela neutra HTTP 503 (`noindex`, `Cache-Control: no-store`) quando o valor no KV `CLIENTES_STATUS` para `CLIENTE_ID` for `suspenso`.
+    2. *Salvaguarda no Purger (`autonomous-deadcode-purger`)*: Protegido `functions/**` contra remoção acidental (repositório e global).
+    3. *Memória & Manual Operacional*: Registrados os nomes canônicos e o passo a passo de 1 minuto em `memory/MEMORY.md` e `docs/manual-sandro.html`.
+
 - **Unificação e Publicação Total de 90 Skills no Repositório Central do GitHub [ADR-003 | OS-003 | PROMPT-003] (`[skill:senior-critical-advisor]` + `[skill:clean-code]` + `[skill:project-memory-manager]`)**:
   - Diretriz Estratégica: Elevar o repositório central do GitHub (`https://github.com/suporte-dash/ecossitema-agentes_google.git`) para conter não apenas as 59 skills personalizadas, mas a totalidade das 90 skills operacionais ativas (adicionando as 15 skills dos plugins e as 16 skills nativas built-in da plataforma).
   - **Entregas Arquiteturais Realizadas**:

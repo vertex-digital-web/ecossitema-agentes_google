@@ -135,3 +135,13 @@ Confirme Exit Code 0 antes de concluir.
   4. *Favicons de Alto Padrão*: Recorte circular com cantos transparentes (`alpha: 0`), tag dupla limpa (`WebP` + `PNG 48x48`) e `/favicon.ico` raiz. Proibido empilhar matrizes redundantes na pasta.
   5. *LCP & CLS Zero*: Atributos `width` e `height` obrigatórios em todas as imagens; `loading="lazy"` abaixo da dobra; `<link rel="preload">` no Hero LCP acima da dobra.
 - **Localização:** Global em `C:\Users\NOC 01\.gemini\config\rules\web-media-standard.md` e Local em `.agents/rules/web-media-standard.md`.
+
+---
+
+## 🔒 Chave de Suspensão de Clientes via Cloudflare KV (`functions/_middleware.js`)
+- **Padrão Oficial de Cobrança & Suspensão:** Todo projeto de cliente no Cloudflare Pages utiliza a trava centralizada sem redeploy via **Cloudflare Workers KV**.
+- **Nomes Canônicos Obrigatórios:**
+  - **Arquivo no Projeto (raiz):** `functions/_middleware.js` (já incluído por padrão no molde `Modelo_pasta-vertex`; NUNCA purgar).
+  - **KV Namespace Único na Cloudflare:** `CLIENTES_STATUS` (Binding Name: `CLIENTES_STATUS`).
+  - **Variável de Ambiente no Pages:** `CLIENTE_ID` (valor idêntico à `Key` cadastrada no KV, ex: `studioThais`).
+  - **Valores de Status:** `Ativo` (ou qualquer valor diferente de suspenso) libera o site; `suspenso` (case-insensitive) retorna tela neutra **HTTP 503** com `noindex` e `Cache-Control: no-store`.

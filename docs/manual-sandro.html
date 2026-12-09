@@ -638,6 +638,12 @@ Se estiver tudo certinho, responde um "De acordo" por aqui que eu já te envio a
           <li>No GitHub, entre em <code>Modelo_pasta-vertex</code> → clique em <strong>Use this template → Create a new repository</strong> (nome sem espaços, ex: <code>lp-clinica-vida</code>, modo <strong>Private</strong>).</li>
           <li>No repo novo: <strong>Settings → Collaborators → Add people</strong> → convide o Mateus (para ele subir em <code>entrega-design/</code>).</li>
           <li>Na <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>: <strong>Workers &amp; Pages → Create application → Pages → Import an existing Git repository</strong> → escolha o repo novo → preset <strong>Astro</strong> → <strong>Save and Deploy</strong>.</li>
+          <li><strong>Trava de Mensalidade (1 min — já vem no molde via <code>functions/_middleware.js</code>):</strong>
+            <br>a) Em <strong>Storage &amp; Databases → Workers KV → <code>CLIENTES_STATUS</code></strong> → <strong>Add entry</strong>: <code>Key</code> = nome curto do cliente (ex: <code>clinicaVida</code>) | <code>Value</code> = <code>Ativo</code>.
+            <br>b) No projeto Pages → <strong>Settings → Variables and secrets → + Add</strong>: <code>Text</code> | <code>CLIENTE_ID</code> = mesma Key (ex: <code>clinicaVida</code>).
+            <br>c) Em <strong>Settings → Bindings → + Add → KV namespace</strong>: <code>CLIENTES_STATUS</code> ligado a <code>CLIENTES_STATUS</code>.
+            <br><em>Para suspender por atraso:</em> troque <code>Ativo</code> por <code>suspenso</code> no KV (efeito imediato, tela HTTP 503 sem cache e sem redeploy).
+          </li>
           <li>Clone o repositório novo na sua máquina (ou peça aqui para o Agente Principal clonar) e mande os links ao Mateus.</li>
         </ol>
       </div>
