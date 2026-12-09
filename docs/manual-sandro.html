@@ -777,6 +777,32 @@ Por favor:
           </tbody>
         </table>
       </div>
+
+      <details class="howto">
+        <summary>▸ Controle de Mensalidade: Como ativar, travar por atraso e destravar qualquer site em 10 segundos</summary>
+        <div class="howto-body">
+          <p>
+            <strong>Cofre único da conta Cloudflare:</strong> <code>Storage &amp; Databases → Workers KV → CLIENTES_STATUS</code>.<br>
+            Todos os projetos criados a partir do molde <code>Modelo_pasta-vertex</code> já vêm com o arquivo <code>functions/_middleware.js</code> pronto na raiz.
+          </p>
+          <ol class="steps">
+            <li><strong>Ativar em um cliente novo (1 min, feito só 1 vez):</strong>
+              <br>• No KV <code>CLIENTES_STATUS</code> → <strong>Add entry</strong>: <code>Key</code> = apelido curto sem espaços (ex: <code>clinicaVida</code>) | <code>Value</code> = <code>Ativo</code>.
+              <br>• No projeto Pages → <strong>Settings → Variables and secrets → + Add</strong>: <code>Text</code> | <code>CLIENTE_ID</code> = mesmo apelido (ex: <code>clinicaVida</code>).
+              <br>• No projeto Pages → <strong>Settings → Bindings → + Add → KV namespace</strong>: <code>CLIENTES_STATUS</code> ligado a <code>CLIENTES_STATUS</code>.
+            </li>
+            <li><strong>Cliente atrasou a mensalidade? (Travar em 10 segundos):</strong>
+              <br>Entre no KV <code>CLIENTES_STATUS</code>, clique no lápis do cliente e troque <code>Ativo</code> para <code>suspenso</code> → <strong>Save</strong>. O site exibe tela neutra HTTP 503 na hora (sem build e sem perder SEO).
+            </li>
+            <li><strong>Cliente pagou o Pix? (Destravar em 10 segundos):</strong>
+              <br>Volte o valor de <code>suspenso</code> para <code>Ativo</code> → <strong>Save</strong>. O site volta ao ar imediatamente.
+            </li>
+            <li><strong>Se for um projeto antigo (criado antes do molde novo):</strong>
+              <br>Copie <code>functions/_middleware.js</code> do <code>Modelo_pasta-vertex</code> para a raiz do repositório dele no GitHub e faça os 3 passos do item 1.
+            </li>
+          </ol>
+        </div>
+      </details>
     </div>
   </section>
 
